@@ -1,0 +1,1185 @@
+```html
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zawadi Maalum ya Krismasi & Mwaka Mpya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Playfair Display, Great Vibes & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti kwa ajili ya kishindo cha furaha -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* Fonti za kisasa na rangi za sherehe ya Krismasi */
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top, #1a472a 0%, #0d2616 55%, #07140b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-christmas {
+            font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+            letter-spacing: 0.02em;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 0.03em;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Taa za Krismasi zinazowaka juu */
+        .lightrope {
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            position: fixed;
+            top: -15px;
+            left: 0;
+            z-index: 40;
+            margin: 0;
+            padding: 0;
+            pointer-events: none;
+            width: 100%;
+        }
+
+        .lightrope li {
+            position: relative;
+            animation-fill-mode: both;
+            animation-iteration-count: infinite;
+            list-style: none;
+            margin: 20px 18px;
+            padding: 0;
+            display: inline-block;
+            width: 12px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ff0000;
+            box-shadow: 0px 4px 20px 3px rgba(255, 0, 0, 0.8);
+            animation-name: flash-1;
+            animation-duration: 1.8s;
+        }
+
+        .lightrope li:nth-child(2n+1) {
+            background: #ffd700;
+            box-shadow: 0px 4px 20px 3px rgba(255, 215, 0, 0.8);
+            animation-name: flash-2;
+            animation-duration: 1.4s;
+        }
+
+        .lightrope li:nth-child(3n+2) {
+            background: #00ff66;
+            box-shadow: 0px 4px 20px 3px rgba(0, 255, 102, 0.8);
+            animation-name: flash-3;
+            animation-duration: 2.1s;
+        }
+
+        .lightrope li:before {
+            content: "";
+            position: absolute;
+            background: #222;
+            width: 10px;
+            height: 8px;
+            border-radius: 3px;
+            top: -4px;
+            left: 1px;
+        }
+
+        .lightrope li:after {
+            content: "";
+            top: -14px;
+            left: 9px;
+            position: absolute;
+            width: 52px;
+            height: 18px;
+            border-bottom: solid #222 2px;
+            border-radius: 50%;
+        }
+
+        .lightrope li:last-child:after {
+            content: none;
+        }
+
+        @keyframes flash-1 {
+            0%, 100% { opacity: 1; transform: scale(1.05); }
+            50% { opacity: 0.35; transform: scale(0.95); }
+        }
+        @keyframes flash-2 {
+            0%, 100% { opacity: 0.35; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        @keyframes flash-3 {
+            0%, 100% { opacity: 1; transform: scale(1.05); }
+            50% { opacity: 0.3; transform: scale(0.95); }
+        }
+
+        /* Canvas ya theluji (haizui mguso wa vitufe au kisanduku) */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Kisanduku cha zawadi chenye mwendo */
+        .gift-container {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box {
+            position: relative;
+            width: 150px;
+            height: 130px;
+            margin: 0 auto;
+            animation: bounceGift 2.5s infinite ease-in-out;
+        }
+
+        @keyframes bounceGift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-2deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        .gift-body {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 130px;
+            height: 100px;
+            background: linear-gradient(135deg, #d41424 0%, #990a15 100%);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), inset 0 -5px 15px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Utepe wa dhahabu kwenye kisanduku */
+        .gift-body::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 26px;
+            height: 100%;
+            background: linear-gradient(90deg, #e6b800, #ffd700, #e6b800);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 12px;
+            left: 2px;
+            width: 146px;
+            height: 30px;
+            background: linear-gradient(135deg, #e6192a 0%, #b30c19 100%);
+            border-radius: 8px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+            transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 26px;
+            height: 100%;
+            background: linear-gradient(90deg, #e6b800, #ffd700, #e6b800);
+        }
+
+        /* Upinde wa juu */
+        .gift-bow {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 28px;
+            z-index: 3;
+            transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .gift-bow::before, .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 26px;
+            border: 6px solid #ffd700;
+            border-radius: 50% 50% 0 50%;
+            background: rgba(255, 215, 0, 0.2);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .gift-bow::before {
+            left: 2px;
+            transform: rotate(-15deg);
+        }
+
+        .gift-bow::after {
+            right: 2px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(15deg);
+        }
+
+        /* Kifuniko kinapofunguka */
+        .gift-open .gift-lid {
+            transform: translateY(-75px) rotate(-25deg) scale(0.9);
+            opacity: 0;
+        }
+        .gift-open .gift-bow {
+            transform: translate(-50%, -85px) rotate(-25deg) scale(0.9);
+            opacity: 0;
+        }
+
+        /* Mwanga unaotoka ndani ya zawadi */
+        .gift-glow {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255,235,130,0.95) 0%, rgba(255,215,0,0) 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .gift-open .gift-glow {
+            opacity: 1;
+        }
+
+        /* Kadi ya Kioo */
+        .festive-card {
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 215, 0, 0.08);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(25px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .btn-festive {
+            background: linear-gradient(135deg, #d41424 0%, #a30b17 100%);
+            border: 2px solid #ffd700;
+            box-shadow: 0 6px 20px rgba(212, 20, 36, 0.5);
+            transition: all 0.25s ease;
+        }
+        .btn-festive:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, #e6192a 0%, #b80d1b 100%);
+        }
+        .btn-festive:active {
+            transform: translateY(1px);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.25s ease;
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Bango la Biashara */
+        .promo-card {
+            background: linear-gradient(160deg, rgba(22, 20, 14, 0.94) 0%, rgba(12, 26, 17, 0.96) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.55);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(255, 215, 0, 0.1);
+        }
+
+        .gold-badge {
+            background: linear-gradient(90deg, #b8860b, #ffd700, #daa520);
+            color: #141106;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-between selection:bg-yellow-400 selection:text-red-900">
+
+    <!-- Taa za Krismasi Juu -->
+    <ul class="lightrope" id="lightrope"></ul>
+
+    <!-- Canvas ya Theluji Inayoanguka -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Kidhibiti cha Muziki (Kuchagua Wimbo na Kuwasha/Kuzima) -->
+    <div class="fixed top-6 right-4 z-50 flex items-center gap-2">
+        <select id="melody-select" onchange="changeMelody(this.value)" aria-label="Chagua wimbo wa Krismasi" class="bg-black/65 hover:bg-black/80 text-yellow-200 border border-yellow-400/50 px-2.5 py-2 rounded-full text-xs backdrop-blur-md shadow-lg focus:outline-none cursor-pointer">
+            <option value="jingle">🔔 Jingle Bells</option>
+            <option value="merry">🎄 Merry Christmas</option>
+            <option value="silent">✨ Silent Night</option>
+        </select>
+        <button id="music-toggle-btn" onclick="toggleMusic()" class="flex items-center gap-2 bg-black/50 hover:bg-black/70 text-yellow-300 border border-yellow-400/50 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-md shadow-lg transition-all cursor-pointer">
+            <span id="music-icon" class="text-base">🔇</span>
+            <span id="music-text">Washa Muziki</span>
+        </button>
+    </div>
+
+    <!-- Maudhui Makuu -->
+    <main class="relative z-20 w-full max-w-lg mx-auto px-4 pt-14 pb-8 flex-grow flex flex-col items-center justify-center">
+        
+        <!-- Ujumbe wa Karibu endapo link imefunguliwa ikiwa na ?jina=... -->
+        <div id="sender-banner" class="hidden mb-4 bg-yellow-400/20 border border-yellow-400/50 text-yellow-200 px-4 py-1.5 rounded-full text-xs sm:text-sm text-center">
+            ✨ Zawadi yako maalum ya Krismasi imeandaliwa! ✨
+        </div>
+
+        <!-- Kichwa cha Sherehe -->
+        <div class="text-center mb-6">
+            <div class="inline-block text-3xl sm:text-4xl mb-1">🎄🎅✨</div>
+            <p class="font-script text-2xl sm:text-3xl text-yellow-200/95 -mb-1">
+                Msimu wa Furaha na Baraka
+            </p>
+            <h1 class="font-christmas text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-200 drop-shadow-[0_2px_10px_rgba(255,215,0,0.4)] leading-tight">
+                Heri ya Krismasi!
+            </h1>
+            <p class="text-green-200 text-xs sm:text-sm mt-1.5 font-medium tracking-wide">
+                Na Mwaka Mpya wenye Baraka na Mafanikio 2027
+            </p>
+        </div>
+
+        <!-- SEHEMU YA 1: FOMU YA KUWEKA JINA NA KISANDUKU CHA ZAWADI -->
+        <div id="input-section" class="w-full festive-card rounded-3xl p-6 sm:p-8 text-center transition-all duration-500">
+            
+            <!-- Kisanduku cha Zawadi -->
+            <div class="mb-6 pt-2 relative z-30">
+                <div id="giftBox" role="button" tabindex="0" class="gift-container relative z-30 select-none" onclick="openGiftNow()" title="Bonyeza kufungua zawadi!">
+                    <div class="gift-box" id="gift-box">
+                        <div class="gift-glow"></div>
+                        <div class="gift-bow"></div>
+                        <div class="gift-lid"></div>
+                        <div class="gift-body flex items-center justify-center">
+                            <span class="relative z-10 bg-red-800/90 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded border border-yellow-400/60 mt-4 shadow">
+                                ZAWADI YAKO
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-yellow-200/80 mt-3 italic">
+                    (Andika jina kisha gusa zawadi au kitufe hapo chini)
+                </p>
+            </div>
+
+            <!-- Fomu ya Kuandika Jina -->
+            <form id="giftForm" onsubmit="event.preventDefault(); openGiftNow();" class="space-y-4">
+                <div class="text-left">
+                    <label for="user-name" class="block text-xs sm:text-sm font-semibold text-yellow-300 mb-1.5 ml-1">
+                        ✍️ Andika Jina Hapa:
+                    </label>
+                    <input 
+                        type="text" 
+                        id="user-name" 
+                        placeholder="Andika jina..." 
+                        maxlength="35"
+                        autocomplete="name"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-white/95 text-gray-900 font-semibold placeholder-gray-400 border-2 border-yellow-400 focus:outline-none focus:ring-4 focus:ring-yellow-400/40 text-base sm:text-lg shadow-inner transition-all"
+                    >
+                </div>
+
+                <!-- Ujumbe wa tahadhari kama sehemu ya jina ni tupu -->
+                <div id="error-msg" class="hidden bg-red-600/80 border border-red-300 text-white text-xs sm:text-sm py-2 px-3 rounded-xl">
+                    ⚠️ Tafadhali andika jina kwanza ili tufungue zawadi!
+                </div>
+
+                <!-- Kitufe cha Kufungua Zawadi -->
+                <button 
+                    id="openGiftBtn"
+                    type="submit"
+                    onclick="openGiftNow()"
+                    class="relative z-30 w-full btn-festive text-white font-bold py-4 px-6 rounded-2xl text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>🎁</span>
+                    <span>Fungua Zawadi Yako</span>
+                    <span>✨</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- SEHEMU YA 2: KADI YA UJUMBE WA ZAWADI -->
+        <div id="giftCardSection" style="display: none; opacity: 1;" class="w-full festive-card rounded-3xl p-6 sm:p-8 text-center animate-pop-in relative overflow-hidden">
+            
+            <!-- Mapambo ya juu -->
+            <div class="flex justify-between items-center text-2xl mb-2">
+                <span>🔔</span>
+                <span class="bg-yellow-400/20 border border-yellow-400/50 text-yellow-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Kadi Maalum ya Heri
+                </span>
+                <span>🔔</span>
+            </div>
+
+            <!-- Jina la Mpokeaji -->
+            <p class="font-script text-2xl sm:text-3xl text-yellow-200/90 mt-2">
+                Salamu za Upendo kwako,
+            </p>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-yellow-300 mb-3 drop-shadow tracking-tight">
+                Mpendwa <span id="display-name" class="underline decoration-red-500 decoration-wavy underline-offset-4">Rafiki</span>,
+            </h2>
+
+            <!-- Ujumbe wa Krismasi -->
+            <div class="bg-black/30 border border-white/10 rounded-2xl p-4 sm:p-5 my-4 shadow-inner">
+                <p id="greeting-message" class="text-white/95 text-sm sm:text-base leading-relaxed font-normal">
+                    <!-- Hujazwa na JavaScript -->
+                </p>
+            </div>
+
+            <!-- Zawadi ya Bahati -->
+            <div class="bg-gradient-to-r from-red-900/70 via-red-800/70 to-red-900/70 border border-yellow-400/60 rounded-2xl p-3.5 mb-5 shadow-md">
+                <div class="text-xs text-yellow-300 font-semibold uppercase tracking-wider mb-1">
+                    🌟 Zawadi Yako ya Kipekee Msimu Huu 🌟
+                </div>
+                <div id="lucky-gift" class="text-base sm:text-lg font-bold text-white">
+                    <!-- Hujazwa na JavaScript -->
+                </div>
+            </div>
+
+            <!-- Vitufe vya Hatua -->
+            <div class="space-y-3">
+                <button 
+                    onclick="shareToWhatsApp()" 
+                    class="w-full btn-whatsapp text-white font-bold py-3.5 px-5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    <span>Tuma Zawadi kwa WhatsApp</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button 
+                        onclick="changeMessage()" 
+                        class="bg-white/15 hover:bg-white/25 border border-yellow-400/40 text-yellow-200 font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    >
+                        <span>🔄</span>
+                        <span>Badili Ujumbe</span>
+                    </button>
+
+                    <button 
+                        onclick="resetCard()" 
+                        class="bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    >
+                        <span>✍️</span>
+                        <span>Jina Lingine</span>
+                    </button>
+                </div>
+
+                <!-- Sehemu ya kuandika jina jingine na kushare link mpya (?jina=...) bila database -->
+                <div class="mt-4 pt-4 border-t border-white/15 text-left bg-black/25 rounded-2xl p-3.5">
+                    <label for="next-share-name" class="block text-xs font-semibold text-yellow-300 mb-1.5">
+                        🔁 Andika jina jingine na kushare WhatsApp:
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input 
+                            type="text" 
+                            id="next-share-name" 
+                            placeholder="Andika jina..." 
+                            maxlength="35"
+                            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/95 text-gray-900 font-semibold placeholder-gray-400 border border-yellow-400/80 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm"
+                        >
+                        <button 
+                            type="button"
+                            onclick="applyAndShareNewName()"
+                            class="btn-whatsapp text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap cursor-pointer"
+                        >
+                            Share Jina Jipya
+                        </button>
+                    </div>
+                    <p id="next-share-error" class="hidden text-red-300 text-xs mt-1.5">
+                        ⚠️ Tafadhali andika jina kwanza kabla ya kushare.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ofa Maalum ya Biashara Ndani ya Kadi Iliyofunguliwa -->
+            <div class="mt-5 pt-4 border-t border-yellow-400/30 text-left">
+                <div class="bg-yellow-400/10 border border-yellow-400/40 rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full gold-badge">
+                            🎬 Huduma za Kidijitali
+                        </span>
+                        <span class="text-xs text-yellow-200 font-medium">Bei Nafuu</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-white/95 font-semibold">
+                        Unahitaji Video Editing, Website/App, au Kukuza Social Media Account? Wasiliana nasi sasa!
+                    </p>
+                    <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                        <a 
+                            href="https://wa.me/255629240658?text=Habari%2C%20nimeona%20tangazo%20lako%20kwenye%20kadi%20ya%20Krismasi%20na%20nahitaji%20huduma." 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex-1 bg-yellow-400 hover:bg-yellow-300 text-gray-950 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm text-center transition-all shadow"
+                        >
+                            💬 Weka Oda WhatsApp (0629240658)
+                        </a>
+                        <button 
+                            type="button"
+                            onclick="scrollToBusinessAd()"
+                            class="bg-white/10 hover:bg-white/20 border border-yellow-400/40 text-yellow-200 font-semibold py-2.5 px-3.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer"
+                        >
+                            Ona Tangazo ↓
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEHEMU YA 3: TANGAZO FUPI LA BIASHARA -->
+        <section id="business-ad-section" aria-label="Tangazo la Biashara" class="w-full promo-card rounded-3xl p-5 sm:p-6 mt-7 text-left">
+            <div class="text-center pb-3.5 border-b border-yellow-400/25">
+                <span class="inline-block gold-badge text-[10px] sm:text-xs font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wider mb-1.5 shadow">
+                    ★ DIGITAL &amp; CREATIVE SERVICES ★
+                </span>
+                <h2 class="font-display text-lg sm:text-xl font-extrabold text-yellow-300 leading-snug">
+                    TUNAKUSAIDIA KUKUA KIDIJITALI KWA BEI NAFUU!
+                </h2>
+                <p class="text-white/85 text-xs mt-1">
+                    Kazi bora, kwa wakati, na ubora wa kimataifa.
+                </p>
+            </div>
+
+            <div class="my-4 space-y-2.5 text-xs sm:text-sm">
+                <div class="flex items-start gap-3 bg-white/5 px-3.5 py-2.5 rounded-2xl border border-yellow-400/20">
+                    <span class="text-lg mt-0.5">🎬</span>
+                    <div>
+                        <p class="font-bold text-yellow-200">Video Editing &amp; Content Creation</p>
+                        <p class="text-white/80 text-xs">YouTube, TikTok, Reels, Lyric Videos, Matangazo ya Biashara, Subtitles &amp; Motion Effects.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 bg-white/5 px-3.5 py-2.5 rounded-2xl border border-yellow-400/20">
+                    <span class="text-lg mt-0.5">💻</span>
+                    <div>
+                        <p class="font-bold text-yellow-200">Websites &amp; Mobile Apps (Bei Nafuu)</p>
+                        <p class="text-white/80 text-xs">Tunatengeneza tovuti na application za kisasa za biashara, shule, na miradi binafsi.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 bg-white/5 px-3.5 py-2.5 rounded-2xl border border-yellow-400/20">
+                    <span class="text-lg mt-0.5">📈</span>
+                    <div>
+                        <p class="font-bold text-yellow-200">Kukuza Social Media Accounts</p>
+                        <p class="text-white/80 text-xs">Tunakuza akaunti za TikTok, Instagram, Facebook &amp; YouTube zifikie wateja wengi zaidi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-yellow-400/20 via-amber-500/15 to-yellow-400/20 border border-yellow-400/45 rounded-2xl p-3.5 text-center">
+                <p class="text-xs font-bold text-white mb-2">
+                    📞 <a href="tel:+255629240658" class="text-yellow-300 hover:underline">0629240658</a> (WhatsApp &amp; Normal) &nbsp;•&nbsp; ✉️ <a href="mailto:eugenehugo90@gmail.com" class="text-yellow-200 hover:underline">eugenehugo90@gmail.com</a>
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <a 
+                        id="whatsapp-order-link"
+                        href="https://wa.me/255629240658?text=Habari%2C%20nahitaji%20huduma%20zako%20za%20Video%20Editing%2C%20Website%2FApp%20au%20Kukuza%20Social%20Media%20Account." 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="btn-whatsapp text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5"
+                    >
+                        <span>💬</span>
+                        <span>Weka Oda WhatsApp</span>
+                    </a>
+                    <button 
+                        type="button"
+                        onclick="shareAdToWhatsApp()"
+                        class="bg-yellow-400 hover:bg-yellow-300 text-gray-950 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow"
+                    >
+                        <span>📲</span>
+                        <span>Share Tangazo WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-20 w-full text-center py-4 px-4 text-xs text-green-200/70">
+        <p>🎄 Imetengenezwa kwa upendo msimu huu wa Krismasi &amp; Mwaka Mpya ✨</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. TAA ZA KRISMASI
+        // ==========================================
+        function initLights() {
+            try {
+                const lightrope = document.getElementById('lightrope');
+                if (!lightrope) return;
+                const count = Math.floor(window.innerWidth / 45) + 4;
+                lightrope.innerHTML = '';
+                for (let i = 0; i < count; i++) {
+                    const li = document.createElement('li');
+                    lightrope.appendChild(li);
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 2. THELUJI INAYOANGUKA
+        // ==========================================
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            const count = width < 600 ? 45 : 85;
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 3.5 + 1,
+                    speedY: Math.random() * 1.2 + 0.5,
+                    speedX: Math.random() * 0.8 - 0.4,
+                    opacity: Math.random() * 0.7 + 0.3
+                });
+            }
+        }
+
+        function animateSnow() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < snowflakes.length; i++) {
+                const flake = snowflakes[i];
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX;
+
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+            }
+            requestAnimationFrame(animateSnow);
+        }
+
+        // ==========================================
+        // 3. MELODI ZA KRISMASI KWA SAUTI YA KENGELE
+        // ==========================================
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyTimeout = null;
+        let noteIndex = 0;
+
+        const notesFreq = {
+            'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
+            'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99, 'A5': 880.00
+        };
+
+        const christmasMelodies = {
+            jingle: [
+                { note: 'E5', dur: 250 }, { note: 'E5', dur: 250 }, { note: 'E5', dur: 500 },
+                { note: 'E5', dur: 250 }, { note: 'E5', dur: 250 }, { note: 'E5', dur: 500 },
+                { note: 'E5', dur: 250 }, { note: 'G5', dur: 250 }, { note: 'C5', dur: 350 }, { note: 'D5', dur: 150 },
+                { note: 'E5', dur: 900 },
+                { note: 'F5', dur: 250 }, { note: 'F5', dur: 250 }, { note: 'F5', dur: 350 }, { note: 'F5', dur: 150 },
+                { note: 'F5', dur: 250 }, { note: 'E5', dur: 250 }, { note: 'E5', dur: 250 }, { note: 'E5', dur: 250 },
+                { note: 'E5', dur: 250 }, { note: 'D5', dur: 250 }, { note: 'D5', dur: 250 }, { note: 'E5', dur: 250 },
+                { note: 'D5', dur: 500 }, { note: 'G5', dur: 650 },
+                { note: null, dur: 350 }
+            ],
+            merry: [
+                { note: 'C5', dur: 320 },
+                { note: 'F5', dur: 320 }, { note: 'F5', dur: 160 }, { note: 'G5', dur: 160 }, { note: 'F5', dur: 160 }, { note: 'E5', dur: 160 },
+                { note: 'D5', dur: 320 }, { note: 'D5', dur: 320 }, { note: 'D5', dur: 320 },
+                { note: 'G5', dur: 320 }, { note: 'G5', dur: 160 }, { note: 'A5', dur: 160 }, { note: 'G5', dur: 160 }, { note: 'F5', dur: 160 },
+                { note: 'E5', dur: 320 }, { note: 'C5', dur: 320 }, { note: 'C5', dur: 320 },
+                { note: 'A5', dur: 320 }, { note: 'A5', dur: 160 }, { note: 'B4', dur: 160 }, { note: 'A5', dur: 160 }, { note: 'G5', dur: 160 },
+                { note: 'F5', dur: 320 }, { note: 'D5', dur: 320 }, { note: 'C5', dur: 160 }, { note: 'C5', dur: 160 },
+                { note: 'D5', dur: 320 }, { note: 'G5', dur: 320 }, { note: 'E5', dur: 320 },
+                { note: 'F5', dur: 850 },
+                { note: null, dur: 450 }
+            ],
+            silent: [
+                { note: 'G4', dur: 450 }, { note: 'A4', dur: 180 }, { note: 'G4', dur: 350 }, { note: 'E4', dur: 750 },
+                { note: 'G4', dur: 450 }, { note: 'A4', dur: 180 }, { note: 'G4', dur: 350 }, { note: 'E4', dur: 750 },
+                { note: 'D5', dur: 550 }, { note: 'D5', dur: 300 }, { note: 'B4', dur: 750 },
+                { note: 'C5', dur: 550 }, { note: 'C5', dur: 300 }, { note: 'G4', dur: 750 },
+                { note: 'A4', dur: 550 }, { note: 'A4', dur: 300 }, { note: 'C5', dur: 450 }, { note: 'B4', dur: 180 }, { note: 'A4', dur: 350 },
+                { note: 'G4', dur: 450 }, { note: 'A4', dur: 180 }, { note: 'G4', dur: 350 }, { note: 'E4', dur: 850 },
+                { note: null, dur: 500 }
+            ]
+        };
+
+        let selectedMelodyKey = 'jingle';
+
+        function getActiveMelody() {
+            return christmasMelodies[selectedMelodyKey] || christmasMelodies.jingle;
+        }
+
+        function changeMelody(newKey) {
+            try {
+                if (!christmasMelodies[newKey]) return;
+                selectedMelodyKey = newKey;
+                noteIndex = 0;
+                clearTimeout(melodyTimeout);
+                if (!isPlayingMusic) {
+                    startMusic();
+                } else {
+                    playNextNote();
+                }
+            } catch (e) {}
+        }
+
+        function initAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        audioCtx = new AudioContext();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(function () {});
+                }
+            } catch (e) {}
+        }
+
+        function playBellNote(freq, duration) {
+            try {
+                if (!audioCtx || !freq) return;
+                const now = audioCtx.currentTime;
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                const gain2 = audioCtx.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+                gain2.gain.setValueAtTime(0.15, now);
+
+                gainNode.gain.setValueAtTime(0.001, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.28, now + 0.02);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + (duration / 1000) + 0.6);
+
+                osc1.connect(gainNode);
+                osc2.connect(gain2);
+                gain2.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + (duration / 1000) + 0.65);
+                osc2.stop(now + (duration / 1000) + 0.65);
+            } catch (e) {}
+        }
+
+        function playCelebrationSound() {
+            try {
+                initAudio();
+                const chord = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                chord.forEach(function (freq, idx) {
+                    setTimeout(function () {
+                        playBellNote(freq, 400);
+                    }, idx * 70);
+                });
+            } catch (e) {}
+        }
+
+        function playNextNote() {
+            try {
+                if (!isPlayingMusic) return;
+                const melody = getActiveMelody();
+                const current = melody[noteIndex];
+                if (current && current.note && notesFreq[current.note]) {
+                    playBellNote(notesFreq[current.note], current.dur);
+                }
+                noteIndex = (noteIndex + 1) % melody.length;
+                melodyTimeout = setTimeout(playNextNote, current ? current.dur : 300);
+            } catch (e) {}
+        }
+
+        function startMusic() {
+            try {
+                initAudio();
+                if (!isPlayingMusic) {
+                    isPlayingMusic = true;
+                    updateMusicUI();
+                    playNextNote();
+                }
+            } catch (e) {}
+        }
+
+        function stopMusic() {
+            isPlayingMusic = false;
+            clearTimeout(melodyTimeout);
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isPlayingMusic) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateMusicUI() {
+            const icon = document.getElementById('music-icon');
+            const text = document.getElementById('music-text');
+            if (!icon || !text) return;
+            if (isPlayingMusic) {
+                icon.textContent = '🎵';
+                text.textContent = 'Zima Muziki';
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'Washa Muziki';
+            }
+        }
+
+        // ==========================================
+        // 4. UJUMBE WA KRISMASI NA ZAWADI ZA BAHATI
+        // ==========================================
+        const christmasMessages = [
+            "Nakutakia Krismasi njema yenye furaha tele, amani moyoni, na upendo usio na kipimo kwako na familia yako. Mwaka Mpya ukafungue milango yote ya baraka na mafanikio maishani mwako! 🎄✨",
+            "Msimu huu wa Krismasi ukalete tabasamu jipya usoni mwako, afya njema, na kumbukumbu nzuri zisizosahaulika. Asante kwa kuwa mtu wa thamani sana. Heri ya Krismasi na Mwaka Mpya! 🎅🎁",
+            "Nyota ya Krismasi iangaze njia zako zote, ikuletee furaha ya kweli, upendo wa dhati, na mafanikio makubwa katika kila jambo utakalolifanya. Furahia sikukuu kwa amani! 🌟🥂",
+            "Kwa moyo mkunjufu, nakutakia sikukuu njema ya Krismasi! Kila ndoto njema uliyonayo ikatimie, na Mwaka Mpya uwe mwanzo wa ushindi na furaha tele kwako na wapendwa wako. ❤️🎄",
+            "Zawadi kubwa kuliko zote msimu huu ni kuwa na watu wema kama wewe! Mungu akubariki, akulinde, na akujalie Krismasi yenye furaha na Mwaka Mpya wenye neema tele. 🙌✨"
+        ];
+
+        const luckyGifts = [
+            "💰 Baraka za Mafanikio na Utajiri Mwaka Mzima!",
+            "❤️ Upendo wa Dhati, Amani na Furaha ya Familia!",
+            "🚀 Milango Mipya ya Fursa na Ushindi Mkubwa!",
+            "💪 Afya Njema, Nguvu na Tabasamu Kila Siku!",
+            "✨ Kicheko Tele na Marafiki Wema Mwaka 2027!",
+            "🏆 Kutimia kwa Ndoto Zako Kubwa Ulizozisubiri!"
+        ];
+
+        let currentName = "Rafiki / Mpendwa";
+        let currentMsgIndex = 0;
+
+        function formatName(raw) {
+            return raw.trim().replace(/\b\w/g, function (l) { return l.toUpperCase(); });
+        }
+
+        // ==========================================
+        // 5. KUFUNGUA ZAWADI PAPO HAPO & CONFETTI
+        // ==========================================
+        function fireConfetti() {
+            try {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 90,
+                        spread: 75,
+                        origin: { y: 0.6 },
+                        colors: ['#ff0000', '#ffd700', '#00ff66', '#ffffff']
+                    });
+                    setTimeout(function () {
+                        confetti({
+                            particleCount: 50,
+                            angle: 60,
+                            spread: 55,
+                            origin: { x: 0 },
+                            colors: ['#ffd700', '#ff0000']
+                        });
+                        confetti({
+                            particleCount: 50,
+                            angle: 120,
+                            spread: 55,
+                            origin: { x: 1 },
+                            colors: ['#00ff66', '#ffd700']
+                        });
+                    }, 220);
+                }
+            } catch (e) {}
+        }
+
+        function renderGiftCardForName(nameText, options) {
+            const opts = options || {};
+            const inputSection = document.getElementById('input-section');
+            const cardSection = document.getElementById('giftCardSection');
+            const displayNameEl = document.getElementById('display-name');
+            const greetingEl = document.getElementById('greeting-message');
+            const luckyGiftEl = document.getElementById('lucky-gift');
+            const giftBox = document.getElementById('gift-box');
+            const nextNameInput = document.getElementById('next-share-name');
+
+            currentName = nameText;
+            if (displayNameEl) displayNameEl.textContent = currentName;
+
+            currentMsgIndex = Math.floor(Math.random() * christmasMessages.length);
+            if (greetingEl) greetingEl.textContent = christmasMessages[currentMsgIndex];
+
+            const randomGift = luckyGifts[Math.floor(Math.random() * luckyGifts.length)];
+            if (luckyGiftEl) luckyGiftEl.textContent = randomGift;
+
+            if (nextNameInput) {
+                nextNameInput.value = '';
+            }
+
+            if (giftBox) giftBox.classList.add('gift-open');
+            if (inputSection) inputSection.style.display = 'none';
+            if (cardSection) {
+                cardSection.classList.remove('hidden');
+                cardSection.style.display = 'block';
+                cardSection.style.opacity = '1';
+            }
+
+            if (opts.updateUrl !== false) {
+                try {
+                    const newUrl = new URL(window.location.href);
+                    newUrl.searchParams.set('jina', currentName);
+                    window.history.replaceState({}, '', newUrl);
+                } catch (e) {}
+            }
+
+            const orderLink = document.getElementById('whatsapp-order-link');
+            if (orderLink) {
+                const customOrderMsg = `Habari, naitwa ${currentName} na nimeona tangazo lako kwenye kadi ya Krismasi. Nahitaji huduma yako!`;
+                orderLink.href = `https://wa.me/255629240658?text=${encodeURIComponent(customOrderMsg)}`;
+            }
+
+            if (opts.celebrate !== false) {
+                fireConfetti();
+                try {
+                    playCelebrationSound();
+                    setTimeout(function () {
+                        if (!isPlayingMusic) startMusic();
+                    }, 400);
+                } catch (e) {}
+            }
+        }
+
+        function openGiftNow() {
+            const nameInput = document.getElementById('user-name');
+            const errorMsg = document.getElementById('error-msg');
+            const rawName = nameInput ? nameInput.value.trim() : '';
+
+            if (!rawName) {
+                if (errorMsg) errorMsg.classList.remove('hidden');
+                if (nameInput) {
+                    nameInput.focus();
+                    nameInput.classList.add('ring-4', 'ring-red-500');
+                    setTimeout(function () {
+                        nameInput.classList.remove('ring-4', 'ring-red-500');
+                    }, 800);
+                }
+                return;
+            }
+
+            if (errorMsg) errorMsg.classList.add('hidden');
+            renderGiftCardForName(formatName(rawName), { celebrate: true, updateUrl: true });
+        }
+
+        function applyAndShareNewName() {
+            const nextInput = document.getElementById('next-share-name');
+            const nextError = document.getElementById('next-share-error');
+            const rawNext = nextInput ? nextInput.value.trim() : '';
+
+            if (!rawNext) {
+                if (nextError) nextError.classList.remove('hidden');
+                if (nextInput) nextInput.focus();
+                return;
+            }
+
+            if (nextError) nextError.classList.add('hidden');
+            const formattedNext = formatName(rawNext);
+            renderGiftCardForName(formattedNext, { celebrate: false, updateUrl: true });
+            shareToWhatsApp(formattedNext);
+        }
+
+        function scrollToBusinessAd() {
+            const adEl = document.getElementById('business-ad-section');
+            if (adEl) {
+                adEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function shareAdToWhatsApp() {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const adShareText =
+                `🎄✨ *HERI YA KRISMASI + OFA YA HUDUMA ZA KIDIJITALI!* ✨🎄\n\n` +
+                `Tunakusaidia kukua kidijitali kwa bei nafuu:\n` +
+                `🎬 *Video Editing & Content Creation* (YouTube, TikTok, Reels, Lyric Videos & Matangazo)\n` +
+                `💻 *Websites & Mobile Apps* za kisasa kwa bei nafuu\n` +
+                `📈 *Kukuza Social Media Accounts* (TikTok, Instagram, Facebook & YouTube)\n\n` +
+                `📞 Wasiliana nasi WhatsApp: https://wa.me/255629240658 (0629240658)\n` +
+                `🎁 Fungua kadi yako ya Krismasi hapa: ${baseUrl}`;
+
+            const whatsappApiUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(adShareText)}`;
+            window.open(whatsappApiUrl, '_blank');
+        }
+
+        function changeMessage() {
+            currentMsgIndex = (currentMsgIndex + 1) % christmasMessages.length;
+            const msgEl = document.getElementById('greeting-message');
+            if (msgEl) {
+                msgEl.style.opacity = '0';
+                setTimeout(function () {
+                    msgEl.textContent = christmasMessages[currentMsgIndex];
+                    msgEl.style.opacity = '1';
+                    msgEl.style.transition = 'opacity 0.3s ease';
+                }, 150);
+            }
+
+            const luckyGiftEl = document.getElementById('lucky-gift');
+            if (luckyGiftEl) {
+                luckyGiftEl.textContent = luckyGifts[Math.floor(Math.random() * luckyGifts.length)];
+            }
+            playBellNote(783.99, 250);
+        }
+
+        function resetCard() {
+            const cardSection = document.getElementById('giftCardSection');
+            const inputSection = document.getElementById('input-section');
+            const banner = document.getElementById('sender-banner');
+            if (banner) banner.classList.add('hidden');
+            if (cardSection) {
+                cardSection.style.display = 'none';
+                cardSection.classList.add('hidden');
+            }
+            if (inputSection) {
+                inputSection.style.display = 'block';
+                inputSection.classList.remove('hidden');
+            }
+
+            const giftBox = document.getElementById('gift-box');
+            if (giftBox) giftBox.classList.remove('gift-open');
+
+            const nameInput = document.getElementById('user-name');
+            if (nameInput) {
+                nameInput.value = '';
+                nameInput.focus();
+            }
+        }
+
+        // ==========================================
+        // 6. KUSHARE KWENDA WHATSAPP KUPITIA ?jina=...
+        // ==========================================
+        function shareToWhatsApp(targetName) {
+            const nameToShare = targetName || currentName;
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?jina=${encodeURIComponent(nameToShare)}`;
+            const greetingEl = document.getElementById('greeting-message');
+            const currentGreeting = greetingEl ? greetingEl.textContent : christmasMessages[0];
+
+            const whatsappText =
+                `🎄✨ *HERI YA KRISMASI NA MWAKA MPYA!* ✨🎄\n\n` +
+                `Mpendwa *${nameToShare}*, hii ni zawadi maalum ya Krismasi kwako! 🎁🎅\n\n` +
+                `"${currentGreeting}"\n\n` +
+                `🎬 *Video Editing • Website/App • Kukuza Social Media:* 0629240658 (https://wa.me/255629240658)\n\n` +
+                `👇 *Gusa link hii kufungua kadi yako:*\n` +
+                `${shareUrl}`;
+
+            const whatsappApiUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappText)}`;
+            window.open(whatsappApiUrl, '_blank');
+        }
+
+        // ==========================================
+        // 7. KUANZISHA UKURASA NA KUSOMA ?jina=...
+        // ==========================================
+        function initChristmasApp() {
+            initLights();
+            resizeCanvas();
+            createSnowflakes();
+            animateSnow();
+
+            window.addEventListener('resize', function () {
+                initLights();
+                resizeCanvas();
+            });
+
+            const giftBoxEl = document.getElementById('giftBox');
+            const openGiftBtn = document.getElementById('openGiftBtn');
+            const giftForm = document.getElementById('giftForm');
+
+            if (giftBoxEl) {
+                giftBoxEl.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openGiftNow();
+                });
+                giftBoxEl.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openGiftNow();
+                    }
+                });
+            }
+
+            if (openGiftBtn) {
+                openGiftBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openGiftNow();
+                });
+            }
+
+            if (giftForm) {
+                giftForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    openGiftNow();
+                });
+            }
+
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const jinaParam = urlParams.get('jina');
+                if (jinaParam && jinaParam.trim() !== '') {
+                    const cleanName = formatName(jinaParam);
+                    const banner = document.getElementById('sender-banner');
+                    if (banner) {
+                        banner.innerHTML = `🎁 Zawadi maalum ya Krismasi kwa <strong>${cleanName}</strong>! ✨`;
+                        banner.classList.remove('hidden');
+                    }
+                    renderGiftCardForName(cleanName, { celebrate: false, updateUrl: false });
+                }
+            } catch (e) {}
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initChristmasApp);
+        } else {
+            initChristmasApp();
+        }
+    </script>
+</body>
+</html>
+```
